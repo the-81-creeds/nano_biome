@@ -16,29 +16,29 @@ class World{
         int zSize;
 
         struct Factors{
-            double lightSources;
-            double relief;
-            double O2Density;
-            double N2Density;
-            double CO2Density;
+            float lightSources;
+            float relief;
+            float O2Density;
+            float N2Density;
+            float CO2Density;
             char ground;
             };
 
-        double z_max = 0.0;
+        float z_max = 0.0;
 
         std::vector<Factors> coOrdinateProperty;
 
-        World(double xSize, double ySize, double zSize){
-            this->xSize = std::clamp(xSize, 10.0, 10000.0);
-            this->ySize = std::clamp(ySize, 10.0, 10000.0);
-            this->zSize = std::clamp(zSize, -100.0, 100.0);
+        World(float xSize, float ySize, float zSize){
+            this->xSize = std::clamp(xSize, 10.0f, 10000.0f);
+            this->ySize = std::clamp(ySize, 10.0f, 10000.0f);
+            this->zSize = std::clamp(zSize, -100.0f, 100.0f);
 
-            double volume = this->xSize * this->ySize * this->zSize;
+            float volume = this->xSize * this->ySize * this->zSize;
 
             coOrdinateProperty.assign(volume, {0.0, 0.0, 0.0, 0.0, 0.0, '0'});
         };
 
-        void setGround(double z_max) {
+        void setGround(float z_max) {
 
             //setting the ground upto a flat plane at a given z maximum
 
@@ -64,7 +64,7 @@ class World{
             if the two structures overlap, remove it from the ground, and if they dont, add it)
             */
 
-            double index = (z * xSize * ySize) + (y * xSize) + x;
+            float index = (z * xSize * ySize) + (y * xSize) + x;
 
         };
 };
