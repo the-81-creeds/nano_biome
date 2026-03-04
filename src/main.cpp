@@ -29,10 +29,25 @@ class World{
 
         // Functions
 
-        int coordinateToIndex(int x, int y, int z) {
+        int getIndex(int x, int y, int z) {
             int index = (z * xSize * ySize) + (y * xSize) + x;
             return index;
         };
+
+        int getX(int index) {
+            int x = index % xSize;
+            return x;
+        };
+
+        int getY(int index) {
+            int y = (index % (xSize * ySize))/xSize;
+            return y;
+        };
+
+        int getZ(int index) {
+            int z = index / (xSize * ySize);
+            return z;
+        }
 
         std::list<int> circleLattice(int x, int y, int z, double radius){
 
@@ -49,9 +64,13 @@ class World{
                     // we perform operations on them instead of reassigning new variables
 
                     if ((pow((boundBoxMinX - x), 2)) + (pow((boundBoxMinY - y), 2)) <= pow(int(radius), 2)) {
-                        int index = coordinateToIndex(boundBoxMinX, boundBoxMinY, z);
+                        int index = getIndex(boundBoxMinX, boundBoxMinY, z);
                         latticeList.push_back(index);
                     }
+                    else if (boundBoxMinX > boundBoxMaxX || boundBoxMinY > boundBoxMaxY){
+                        break;
+                    }
+                    else continue;
                 }
             }
             return latticeList;
@@ -78,7 +97,7 @@ class World{
                 for (int y = 0; y < ySize; ++y){
                     for (int z = 0; z < zSize; ++z){
                         if (z <= zSize) {
-                            int index = coordinateToIndex(x, y, z);
+                            int index = getIndex(x, y, z);
                             coOrdinateProperty.at(index).ground = '1';
                         }
                     }
@@ -86,7 +105,7 @@ class World{
             }
         };
 
-        void setRelief(int x, int y, int vertex_z, int base_z, float theta) {
+        void setElevation(int x, int y, int vertex_z, int base_z, float theta) {
 
             /*
             First use trigonometric functions to load a ground cluster with the relief features using a for loop (i think)
@@ -94,14 +113,34 @@ class World{
             if the two structures overlap, remove it from the ground, and if they dont, add it)
             */
 
+            for (int shifting_base=0; shifting_base < base_z; --shifting_base){
+
+                double height = double(abs(vertex_z - shifting_base));
+                double radius = height * tan(theta);
+                std::list<int> circle = circleLattice(x, y, shifting_base, radius);
+                for (const int &point : circle){
+                    coOrdinateProperty.at(point).ground = '1';
+                };
+            }
+        };
+
+        void setDepression(int x, int y, int vertex_z, int base_z, float theta) {
+
             for (int shifting_base=0; shifting_base < base_z; ++shifting_base){
 
                 double height = double(abs(vertex_z - shifting_base));
                 double radius = height * tan(theta);
-                
-            };
+                std::list<int> circle = circleLattice(x, y, shifting_base, radius);
+                for (const int &point : circle){
+                    coOrdinateProperty.at(point).ground = '0';
+                };
+            }
         };
 };
+
+
+
+
 
 int main(void){
 
