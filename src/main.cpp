@@ -3,8 +3,6 @@
 #include <vector>
 #include <cmath>
 
-class Organism{};
-
 class World{
 
     private:
@@ -19,6 +17,7 @@ class World{
             float O2Density;
             float N2Density;
             float CO2Density;
+            float waterLevel;
         };
         
         std::vector<Factors> coOrdinateProperty;
@@ -39,12 +38,9 @@ class World{
                     // Since we are using the boundbox values as the current x and y values
                     // we perform operations on them instead of reassigning new variables
 
-                    if ((pow((boundBoxMinX - x), 2)) + (pow((boundBoxMinY - y), 2)) <= pow(int(radius), 2)) {
-                        int index = getIndex(boundBoxMinX, boundBoxMinY);
+                    if ((pow((j - x), 2)) + (pow((i - y), 2)) <= pow(int(radius), 2)) {
+                        int index = getIndex(j, i);
                         latticeList.push_back(index);
-                    }
-                    else if (boundBoxMinX > boundBoxMaxX || boundBoxMinY > boundBoxMaxY){
-                        break;
                     }
                     else continue;
                 }
@@ -61,7 +57,15 @@ class World{
             this->xSize = std::clamp(xSize, 10, 1500);
             this->ySize = std::clamp(ySize, 10, 1500);
             size_t area = (this->xSize * this->ySize);
-            coOrdinateProperty.assign(area, {sea_level, 0.0, 0.0, 0.0, 0.0, 0.0});
+            coOrdinateProperty.assign(area, {
+                sea_level, 
+                0.0f, 
+                0.0f, 
+                0.0f, 
+                0.0f, 
+                0.0f, 
+                0.0f
+            });
         };
 
         //Functions
@@ -96,6 +100,7 @@ class World{
         };
 
         void setDepression(int x, int y, double vertexZ, double baseZ, float theta) {
+            //I bet these could be cleaner
 
             for (int shiftingBase=vertexZ; shiftingBase < baseZ; ++shiftingBase){
 
@@ -109,6 +114,13 @@ class World{
         };
 };
 
+class Organism{
+
+
+
+
+
+};
 
 
 

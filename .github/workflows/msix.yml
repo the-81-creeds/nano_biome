@@ -1,2 +1,0 @@
-- name: MSIX Build
-  uses: BHznJNs/msix-build@v0.9
